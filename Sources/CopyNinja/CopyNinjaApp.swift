@@ -2,20 +2,16 @@ import AppKit
 import SwiftUI
 
 @main
-struct CopyNinjaApp: App {
-    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
-
-    var body: some Scene {
-        // The app is a pure LSUIElement menu bar agent — no windows.
-        // The scene is only here to satisfy the SwiftUI lifecycle.
-        Settings {
-            EmptyView()
-        }
-    }
-}
-
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    static func main() {
+        let app = NSApplication.shared
+        let delegate = AppDelegate()
+        app.delegate = delegate
+        withExtendedLifetime(delegate) {
+            app.run()
+        }
+    }
     let store = ClipboardStore()
     let updateChecker = UpdateChecker()
     private let launchAtLogin = LaunchAtLoginManager.shared

@@ -31,7 +31,7 @@ final class UpdateChecker: ObservableObject {
     static let repoOwner = "dwyi84"
     static let repoName = "CopyNinja"
     static let currentVersion =
-        (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String) ?? "0.3.2"
+        (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String) ?? "0.3.3"
 
     @Published private(set) var updateState: UpdateState = .idle
 
